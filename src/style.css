@@ -1,0 +1,337 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap');
+
+/* Variables de marca para mantener una estetica coherente. */
+:root {
+  --bg: #f6f0e6;
+  --bg-soft: #f0e7da;
+  --card: #fffdf8;
+  --wood: #9b6b44;
+  --wood-deep: #6d4428;
+  --text: #1d2a22;
+  --muted: #4a554f;
+  --accent: #b86f3f;
+  --shadow: 0 14px 40px rgba(53, 40, 30, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 90% 0%, rgba(184, 111, 63, 0.12), transparent 45%),
+    linear-gradient(140deg, #f8f4ed 10%, #f4eadb 55%, #efe3d2 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Cormorant Garamond', serif;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero {
+  min-height: 95vh;
+  padding: 1.5rem clamp(1rem, 4vw, 4rem) 4rem;
+  background:
+    linear-gradient(rgba(19, 25, 22, 0.45), rgba(19, 25, 22, 0.4)),
+    url('https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1800&q=80')
+      center / cover no-repeat;
+  color: #f9f5ef;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-mark {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chip-link {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  padding: 0.52rem 1rem;
+  transition: background-color 0.25s ease;
+}
+
+.chip-link:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.hero-content {
+  max-width: 640px;
+  margin-top: 4rem;
+}
+
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  color: #e8dcca;
+}
+
+h1 {
+  font-size: clamp(2.7rem, 8vw, 5.2rem);
+  line-height: 0.95;
+  margin-top: 0.9rem;
+}
+
+.hero-copy {
+  margin-top: 1rem;
+  max-width: 52ch;
+  color: #f3ebdf;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.8rem;
+}
+
+.btn {
+  border-radius: 999px;
+  padding: 0.74rem 1.35rem;
+  font-weight: 600;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, var(--wood), var(--accent));
+  color: #fff;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(184, 111, 63, 0.36);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: #fff;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+main {
+  padding: clamp(2.5rem, 5vw, 5rem) clamp(1rem, 4vw, 4rem) 4.5rem;
+}
+
+.section {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.section + .section {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.section-label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  color: var(--wood-deep);
+  font-weight: 700;
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  max-width: 15ch;
+  margin-top: 0.65rem;
+  color: #222f27;
+}
+
+.product-grid {
+  margin-top: 1.6rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.2rem;
+}
+
+/* Tarjetas de productos con efecto elevacion sutil. */
+.product-card {
+  background: var(--card);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(109, 68, 40, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(40, 29, 20, 0.2);
+}
+
+.product-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 1.15rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.card-content h3 {
+  font-size: 1.7rem;
+}
+
+.card-content p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.price {
+  color: var(--wood-deep);
+  font-weight: 700;
+}
+
+.btn-card {
+  justify-self: start;
+  background: #f2e8d7;
+  color: var(--wood-deep);
+}
+
+.btn-card:hover {
+  transform: translateY(-2px);
+  background: #ecdfc9;
+}
+
+.about {
+  background: linear-gradient(150deg, var(--bg-soft), #efe1ce);
+  border-radius: 26px;
+  padding: clamp(1.4rem, 4vw, 2.2rem);
+  border: 1px solid rgba(109, 68, 40, 0.15);
+}
+
+.about p:last-child {
+  margin-top: 0.6rem;
+  max-width: 68ch;
+}
+
+.contact h2 {
+  margin-top: 0.6rem;
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+}
+
+.contact-actions {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.52rem;
+  padding: 0.82rem 1.25rem;
+  border-radius: 14px;
+  color: #fff;
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-btn svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: currentcolor;
+}
+
+.whatsapp {
+  background: linear-gradient(120deg, #1b6f53, #25996a);
+}
+
+.instagram {
+  background: linear-gradient(120deg, #a64e36, #c48742);
+}
+
+.contact-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(46, 31, 22, 0.24);
+}
+
+/* Animaciones simples para dar sensacion premium sin sobrecargar. */
+.fade-in-up {
+  animation: fade-in-up 0.8s ease both;
+}
+
+.delay-1 {
+  animation-delay: 0.08s;
+}
+
+.delay-2 {
+  animation-delay: 0.18s;
+}
+
+.delay-3 {
+  animation-delay: 0.28s;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 740px) {
+  .hero {
+    min-height: 85vh;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .section-head h2 {
+    max-width: 100%;
+  }
+
+  .contact-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
